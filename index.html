@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikulás nap – Mechwart András Technikum</title>
+<meta name="description" content="A Mechwart András Technikum Mikulás napjának programjai időpontokkal és helyszínekkel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&display=swap">
+<style>
+:root{--piros:#C8102E;--ho:#F4F8FB;--tinta:#14283C;--szurke:#4A5E72;--arany:#E8A92B;--vonal:#C9D6E2;--oszlop:9rem;--res:2.5rem}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--ho);color:var(--tinta);font:400 1.0625rem/1.65 Bitter,Georgia,"Times New Roman",serif}
+.wrap{position:relative;max-width:52rem;margin:0 auto;padding:0 1.5rem}
+
+/* Nyitóképernyő: piros kabát, havazás, szőrme szegély */
+.hero{position:relative;overflow:hidden;background:var(--piros);color:#fff;padding:clamp(3rem,9vw,6rem) 0 calc(clamp(3rem,9vw,6rem) + 1.5rem)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.8;background-image:radial-gradient(circle at 20% 30%,#fff 0 2.5px,#fff0 3.5px),radial-gradient(circle at 70% 80%,#fff 0 2px,#fff0 3px),radial-gradient(circle at 50% 10%,#fff 0 1.5px,#fff0 2.5px),radial-gradient(circle at 85% 45%,#fff 0 1.5px,#fff0 2.5px),radial-gradient(circle at 35% 65%,#fff 0 1px,#fff0 2px);background-size:210px 210px,160px 160px,120px 120px,170px 170px,90px 90px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:radial-gradient(circle at 20px 26px,var(--ho) 0 19px,transparent 20px) 0 0/40px 26px repeat-x}
+@keyframes hullik{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:0 210px,0 160px,0 120px,0 170px,0 90px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hero::before{animation:hullik 10s linear infinite}}
+h1{margin:0 0 1rem;font-size:clamp(3rem,11vw,7.5rem);line-height:.95;font-weight:800;letter-spacing:-.025em}
+.iskola{margin:0 0 .5rem;font-size:clamp(1.15rem,3vw,1.6rem);font-weight:600}
+.mikor{margin:0;font-size:1.15rem}
+.gomb{display:inline-block;margin-top:2rem;padding:.75rem 1.5rem;border-radius:999px;background:var(--ho);color:var(--piros);font-weight:800;text-decoration:none;transition:background .2s}
+.gomb:hover{background:var(--arany);color:var(--tinta)}
+a:focus-visible{outline:3px solid var(--arany);outline-offset:3px}
+
+/* Programok */
+.programok{padding:3.5rem 0 4rem}
+h2{margin:0 0 .5rem;font-size:clamp(2rem,5vw,2.75rem);line-height:1.1;font-weight:800}
+.bevezeto{margin:0 0 2.5rem;color:var(--szurke)}
+.menetrend{list-style:none;margin:0;padding:0}
+.prog{position:relative;display:grid;grid-template-columns:var(--oszlop) 1fr;column-gap:var(--res);padding-bottom:2.25rem}
+.prog::before{content:"";position:absolute;top:.8rem;bottom:-.8rem;left:calc(var(--oszlop) + var(--res)/2 - 1px);width:2px;background:var(--vonal)}
+.prog::after{content:"";position:absolute;top:.5rem;left:calc(var(--oszlop) + var(--res)/2 - 7px);width:14px;height:14px;border-radius:50%;background:var(--piros);box-shadow:0 0 0 4px var(--ho)}
+.prog:last-child{padding-bottom:0}
+.prog:last-child::before{display:none}
+.ido{margin:0;text-align:right;font-size:1.35rem;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;color:var(--piros)}
+.szoveg h3{margin:0 0 .25rem;font-size:1.35rem;line-height:1.25;font-weight:800}
+.szoveg p{margin:0;max-width:60ch}
+.szoveg .hely{margin-top:.5rem;font-size:.95rem;color:var(--szurke)}
+
+footer{padding:2rem 0;background:var(--tinta);color:var(--ho)}
+footer p{margin:0}
+footer p+p{margin-top:.25rem;color:#B9C7D6}
+
+@media (max-width:40rem){
+.prog{grid-template-columns:1fr;padding-left:2rem}
+.prog::before{left:6px}
+.prog::after{left:0}
+.ido{margin-bottom:.15rem;text-align:left;font-size:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Mikulás nap</h1>
+    <p class="iskola">Mechwart András Technikum, Debrecen</p>
+    <p class="mikor"><time datetime="2026-12-04">2026. december 4., péntek</time><br>8:00–14:00</p>
+    <a class="gomb" href="#programok">Ugrás a programokhoz</a>
+  </div>
+</header>
+
+<main>
+  <section class="programok" id="programok" aria-labelledby="cim">
+    <div class="wrap">
+      <h2 id="cim">Programok</h2>
+      <p class="bevezeto">A nap programjai időrendben, helyszínnel együtt.</p>
+
+      <!-- Mintaadatok: írd át a programokat, vagy másolj le egy <li> blokkot újabb programhoz. -->
+      <ol class="menetrend">
+        <li class="prog">
+          <p class="ido"><time datetime="08:00">8:00</time>–<time datetime="08:30">8:30</time></p>
+          <div class="szoveg">
+            <h3>Mikulás-érkezés</h3>
+            <p>A Mikulás és a krampuszok az aulában köszöntik a diákokat.</p>
+            <p class="hely">Helyszín: <b>Aula</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="08:30">8:30</time>–<time datetime="10:00">10:00</time></p>
+          <div class="szoveg">
+            <h3>Osztálylátogatás</h3>
+            <p>A Mikulás végigjárja a tantermeket, és minden osztálynak csomagot hoz.</p>
+            <p class="hely">Helyszín: <b>Tantermek</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="10:15">10:15</time>–<time datetime="11:15">11:15</time></p>
+          <div class="szoveg">
+            <h3>Díszműhely</h3>
+            <p>Karácsonyfadíszek készülnek a műhelyben, a látogatók ki is próbálhatják.</p>
+            <p class="hely">Helyszín: <b>Műhelycsarnok</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="11:15">11:15</time>–<time datetime="12:00">12:00</time></p>
+          <div class="szoveg">
+            <h3>Mikulás-kvíz</h3>
+            <p>Csapatverseny téli, iskolai és műszaki kérdésekkel.</p>
+            <p class="hely">Helyszín: <b>Előadóterem</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="12:00">12:00</time>–<time datetime="12:45">12:45</time></p>
+          <div class="szoveg">
+            <h3>Sütivásár és teázó</h3>
+            <p>Házi sütemények és forró tea az osztályok jóvoltából.</p>
+            <p class="hely">Helyszín: <b>Ebédlő</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="12:45">12:45</time>–<time datetime="13:30">13:30</time></p>
+          <div class="szoveg">
+            <h3>Mikulás-kupa</h3>
+            <p>Osztályok közötti kispályás focibajnokság.</p>
+            <p class="hely">Helyszín: <b>Tornaterem</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="13:30">13:30</time>–<time datetime="13:45">13:45</time></p>
+          <div class="szoveg">
+            <h3>Közös fotó</h3>
+            <p>A nap végén mindenki egy képre kerül.</p>
+            <p class="hely">Helyszín: <b>Udvar</b></p>
+          </div>
+        </li>
+        <li class="prog">
+          <p class="ido"><time datetime="13:45">13:45</time>–<time datetime="14:00">14:00</time></p>
+          <div class="szoveg">
+            <h3>Eredményhirdetés és zárás</h3>
+            <p>A kvíz és a Mikulás-kupa győzteseit díjazzuk.</p>
+            <p class="hely">Helyszín: <b>Aula</b></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mechwart András Technikum, Debrecen</p>
+    <p>Boldog Mikulás-napot kívánunk mindenkinek!</p>
+  </div>
+</footer>
+
+</body>
+</html>
